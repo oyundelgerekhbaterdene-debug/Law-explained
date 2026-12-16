@@ -262,7 +262,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  const container=document.getElementById('supabaseArticles');
  if(!status||!container)return;
  try{
-  const response=await fetch(SUPABASE_URL+'/rest/v1/law_explained?select=id,title,content,category,video_url,created_at&order=created_at.desc',{
+  const response=await fetch(SUPABASE_URL+'/rest/v1/law%20explained?select=id,title,content,category&order=id.desc',{
    headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+SUPABASE_PUBLISHABLE_KEY}
   });
   if(!response.ok)throw new Error('HTTP '+response.status);
@@ -289,19 +289,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     content.textContent=article.content;
     card.appendChild(content);
    }
-   if(article.video_url){
-    try{
-     const videoUrl=new URL(article.video_url,window.location.href);
-     if(videoUrl.protocol==='https:'||videoUrl.protocol==='http:'){
-      const video=document.createElement('video');
-      video.controls=true;video.playsInline=true;video.preload='metadata';
-      video.className='w-full rounded-xl mt-4';
-      const source=document.createElement('source');
-      source.src=videoUrl.href;source.type='video/mp4';
-      video.appendChild(source);card.appendChild(video);
-     }
-    }catch(e){}
-   }
+
    container.appendChild(card);
   });
  }catch(error){
