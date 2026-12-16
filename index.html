@@ -44,6 +44,19 @@
 </section>
 
 <section id="laws" class="bg-slate-100 py-16"><div class="max-w-7xl mx-auto px-4 sm:px-6"><div class="flex flex-wrap justify-between items-end gap-4"><div><p class="eyebrow">Хуулийн сан</p><h2 class="text-3xl font-black text-blue-950 mt-2">Хуулийн ангиллууд</h2><p class="muted mt-2">Сэдвээ сонгоод өдөр тутмын жишээгээр ойлгоорой.</p></div><span class="text-xs bg-amber-100 text-amber-900 rounded-full px-3 py-2 font-bold">Сургалтын жишээ агуулга</span></div><div id="lawGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8"></div><div class="surface p-6 mt-8"><h3 class="text-xl font-extrabold text-blue-950">📚 Хуулийн нэр томьёоны толь</h3><p class="muted text-sm mt-1">Хуульд түгээмэл хэрэглэгддэг үгсийг энгийнээр тайлбарлав.</p><div id="glossary" class="grid sm:grid-cols-3 gap-4 mt-5"></div></div></div></section>
+
+<section id="database-laws" class="bg-slate-50 py-16">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6">
+  <div class="text-center max-w-3xl mx-auto">
+   <p class="eyebrow">Мэдээллийн сан</p>
+   <h2 class="text-3xl md:text-4xl font-black text-blue-950 mt-2">Нэмэгдсэн хуулийн тайлбарууд</h2>
+   <p class="muted mt-3">Мэдээллийн сангаас нийтэд нээлттэй тайлбаруудыг харуулна.</p>
+  </div>
+  <div id="supabaseStatus" class="text-center text-sm muted mt-6" role="status">Мэдээлэл ачаалж байна…</div>
+  <div id="supabaseArticles" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6"></div>
+ </div>
+</section>
+
 <section id="tools" class="max-w-7xl mx-auto px-4 sm:px-6 py-16"><div class="max-w-3xl"><p class="eyebrow">Legal tech</p><h2 class="text-3xl md:text-4xl font-black text-blue-950 mt-2">Ухаалаг хэрэгслүүд</h2><p class="muted mt-3">Асуудлаа тодорхойлж, жишиг тооцоо хийж, баримтын эх загвар үүсгээрэй.</p></div><div class="grid lg:grid-cols-2 gap-6 mt-8"><div class="surface p-6"><div class="flex items-center gap-3"><div class="iconbox bg-blue-100">🧭</div><div><h3 class="text-xl font-extrabold text-blue-950">Асуудлаа оношлох</h3><p class="text-sm muted">Таны нөхцөлд тохирох дараагийн алхам</p></div></div><div class="mt-5"><label class="font-bold text-sm">Асуудлын төрөл</label><select id="wizardTopic" class="field mt-2" onchange="resetWizard()"><option value="work">Ажил хөдөлмөр</option><option value="loan">Мөнгө, зээл</option><option value="scam">Цахим залилан</option><option value="buy">Худалдан авалт</option></select><div id="wizardQuestions" class="mt-4 space-y-4"></div><button class="btn btn-primary mt-5 w-full" onclick="diagnose()">Шийдэл харах</button><div id="wizardResult" class="hide mt-5 rounded-xl bg-blue-50 p-4"></div></div></div>
 <div class="surface p-6"><div class="flex items-center gap-3"><div class="iconbox bg-amber-100">🧮</div><div><h3 class="text-xl font-extrabold text-blue-950">Хуулийн тооцоолуур</h3><p class="text-sm muted">Жишиг тооцоо — албан ёсны тооцоо биш</p></div></div><div class="flex flex-wrap gap-2 mt-5"><button class="tab active" onclick="calcTab('leave',this)">Амралт / илүү цаг</button><button class="tab" onclick="calcTab('loan',this)">Зээл</button><button class="tab" onclick="calcTab('child',this)">Тэтгэлэг</button></div><div id="calculator" class="mt-5"></div></div></div>
 <div class="surface p-6 mt-6"><div class="flex items-center gap-3"><div class="iconbox bg-emerald-100">📄</div><div><h3 class="text-xl font-extrabold text-blue-950">Бэлэн баримт бичиг үүсгэгч</h3><p class="text-sm muted">Загварын мэдээллийг бөглөж, текстээ хуулна эсвэл хэвлэнэ.</p></div></div><div class="grid md:grid-cols-3 gap-3 mt-5"><div><label class="text-sm font-bold">Загвар</label><select id="docType" class="field mt-1" onchange="renderDoc()"><option value="salary">Цалин олгохыг шаардах мэдэгдэл</option><option value="return">Бараа буцаах өргөдөл</option><option value="rent">Орон сууц түрээслэх гэрээний төсөл</option></select></div><div><label class="text-sm font-bold">Таны нэр</label><input id="docName" class="field mt-1" placeholder="Овог нэр" oninput="renderDoc()"></div><div><label class="text-sm font-bold">Огноо</label><input id="docDate" type="date" class="field mt-1" oninput="renderDoc()"></div></div><div class="grid md:grid-cols-2 gap-3 mt-3"><div><label class="text-sm font-bold">Нөгөө тал / байгууллага</label><input id="docOther" class="field mt-1" placeholder="Байгууллага, хүний нэр" oninput="renderDoc()"></div><div><label class="text-sm font-bold">Мөнгөн дүн (₮, шаардлагатай бол)</label><input id="docAmount" type="number" class="field mt-1" placeholder="0" oninput="renderDoc()"></div></div><textarea id="docOutput" class="field mt-4 min-h-48" readonly></textarea><div class="flex flex-wrap gap-2 mt-3"><button class="btn btn-primary" onclick="copyDoc()">Текстийг хуулах</button><button class="btn btn-outline" onclick="printDoc()">Хэвлэх</button></div><p class="text-xs muted mt-3">Гэрээ, өргөдлийн загвар нь жишиг төсөл. Бодит нөхцөлд тохируулж, шаардлагатай бол мэргэжлийн хүнээр хянуулна уу.</p></div></section>
@@ -239,5 +252,63 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 
+
+
+<script>
+(async function loadLawExplainedArticles(){
+ const SUPABASE_URL='https://weckkgfmnknafyzhrdlz.supabase.co';
+ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_MM5uI88eE8fJuBl4TfFDWA_mRzbrk8-';
+ const status=document.getElementById('supabaseStatus');
+ const container=document.getElementById('supabaseArticles');
+ if(!status||!container)return;
+ try{
+  const response=await fetch(SUPABASE_URL+'/rest/v1/law_explained?select=id,title,content,category,video_url,created_at&order=created_at.desc',{
+   headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+SUPABASE_PUBLISHABLE_KEY}
+  });
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const articles=await response.json();
+  container.replaceChildren();
+  if(!articles.length){status.textContent='Одоогоор мэдээллийн санд нийтлэл алга байна.';return;}
+  status.textContent='Мэдээллийн сангаас '+articles.length+' тайлбар олдлоо.';
+  articles.forEach(article=>{
+   const card=document.createElement('article');
+   card.className='surface lift p-5';
+   if(article.category){
+    const category=document.createElement('p');
+    category.className='eyebrow';
+    category.textContent=article.category;
+    card.appendChild(category);
+   }
+   const title=document.createElement('h3');
+   title.className='font-extrabold text-xl text-blue-950 mt-2';
+   title.textContent=article.title||'Гарчиггүй';
+   card.appendChild(title);
+   if(article.content){
+    const content=document.createElement('p');
+    content.className='text-sm muted mt-3 whitespace-pre-line';
+    content.textContent=article.content;
+    card.appendChild(content);
+   }
+   if(article.video_url){
+    try{
+     const videoUrl=new URL(article.video_url,window.location.href);
+     if(videoUrl.protocol==='https:'||videoUrl.protocol==='http:'){
+      const video=document.createElement('video');
+      video.controls=true;video.playsInline=true;video.preload='metadata';
+      video.className='w-full rounded-xl mt-4';
+      const source=document.createElement('source');
+      source.src=videoUrl.href;source.type='video/mp4';
+      video.appendChild(source);card.appendChild(video);
+     }
+    }catch(e){}
+   }
+   container.appendChild(card);
+  });
+ }catch(error){
+  console.error('Supabase load error:',error);
+  status.textContent='Мэдээлэл ачаалж чадсангүй. Supabase-ийн хүснэгт, унших эрх (SELECT policy)-ээ шалгана уу.';
+ }
+})();
+</script>
 
 </body></html>
